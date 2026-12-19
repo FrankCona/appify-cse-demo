@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive role agent walkthrough for Frank J. Cona, built for the Appify Systems Customer Success Engineer position.">
+<meta name="robots" content="noindex">
+<title>Appify Systems Customer Success Engineer - Role Agent | Frank J. Cona</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231c1c1a'/><text x='16' y='22' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>FC</text></svg>">
+<style>
+  :root { color-scheme: light; --ink:#1c1c1a; --muted:#5d5d57; --line:#dddcd6; --bg:#f7f7f5; --card:#fff; --accent:#2f5d50; --accent-soft:#e6efeb; --gap:#8a5a00; --gap-soft:#fbf1dc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.55; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; }
+  header h1 { font-size: 26px; margin: 0 0 4px; font-weight: 650; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  .badge { display: inline-block; background: var(--accent-soft); color: #234a40; border: 1px solid #c6d9d1;
+           border-radius: 6px; padding: 8px 12px; font-size: 13.5px; margin: 0 0 14px; }
+  .welcome { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+             padding: 14px 16px; margin-bottom: 18px; }
+  .welcome p { margin: 0 0 6px; } .welcome p:last-child { margin: 0; }
+  .layout { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  label.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .search { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid #c9c8c1; border-radius: 6px; }
+  .hint { font-size: 12px; color: #77776f; margin: 6px 0 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .chips button { font: inherit; font-size: 12.5px; background: #f1f1ec; border: 1px solid #dcdbd4; border-radius: 999px; padding: 3px 9px; cursor: pointer; }
+  .chips button:hover { background: #e6e6df; }
+  .qlist { display: flex; flex-direction: column; gap: 8px; }
+  .qlist button { font: inherit; font-size: 14px; background: #fff; border: 1px solid #c9c8c1;
+                  border-radius: 6px; padding: 8px 10px; cursor: pointer; text-align: left; }
+  .qlist button:hover { background: #efefe9; }
+  .qlist button[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .qlist .tag { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .none { font-size: 14px; color: var(--muted); padding: 6px 2px; }
+  #answer { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; min-height: 220px; }
+  #answer h2 { font-size: 19px; margin: 0 0 4px; line-height: 1.35; }
+  .src { font-size: 12px; color: #77776f; margin: 0 0 12px; }
+  #answer p { margin: 0 0 10px; }
+  #answer ul, #answer ol { margin: 0 0 10px; padding-left: 22px; }
+  #answer li { margin: 0 0 4px; }
+  pre { background: #1f2320; color: #e8efe9; border-radius: 6px; padding: 12px 14px; overflow-x: auto;
+        font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 13px; line-height: 1.45; margin: 0 0 10px; }
+  .sample { display: inline-block; font-size: 12px; background: var(--gap-soft); color: var(--gap); border: 1px solid #ecd9ad;
+            border-radius: 4px; padding: 2px 7px; margin: 0 0 8px; }
+  h3.sec { font-size: 18px; margin: 30px 0 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #ecebe5; }
+  th { background: #f1f1ec; font-weight: 600; }
+  .st { display: inline-block; font-size: 12px; border-radius: 4px; padding: 1px 7px; white-space: nowrap; }
+  .st.satisfied { background: var(--accent-soft); color: #234a40; }
+  .st.partial { background: #e8eef7; color: #2b4a78; }
+  .st.gap { background: var(--gap-soft); color: var(--gap); }
+  .counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+  .counts span { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 14px; }
+  .tablewrap { overflow-x: auto; }
+  footer { margin-top: 30px; font-size: 12.5px; color: #77776f; }
+  mark { background: #fff1a8; padding: 0 1px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Customer Success Engineer - Role Agent</h1>
+    <p class="sub">Built by Frank J. Cona for the Appify Systems Customer Success Engineer position.</p>
+    <div class="badge">Static interactive walkthrough: pre-loaded verified Q&amp;A built from the Appify Systems CSE posting and Frank J. Cona's resume. Sample support/SQL data is clearly labeled.</div>
+  </header>
+
+  <div class="welcome">
+    <p>I'm the Customer Success Engineer role agent Frank built for this position. This is a working role system: interview signal, pre-start ramp, and on-the-job support.</p>
+    <p>Click any question, or type a topic (for example <em>SQL</em>, <em>gaps</em>, <em>QuickBooks</em>, <em>change order</em> or <em>Zendesk</em>) to jump to the matching answer. Every answer comes from Frank's resume record and the job posting, and the agent names his gaps itself.</p>
+  </div>
+
+  <div class="layout">
+    <aside class="panel">
+      <label class="lbl" for="search">Search the Q&amp;A</label>
+      <input class="search" id="search" type="search" placeholder="Type a topic, e.g. SQL, gaps, resume" autocomplete="off">
+      <div class="hint" id="count"></div>
+      <div class="chips" id="chips"></div>
+      <div class="qlist" id="qlist"></div>
+    </aside>
+    <section id="answer" aria-live="polite"></section>
+  </div>
+
+  <h3 class="sec">Requirements map: 18 items from the Appify Systems posting</h3>
+  <p class="sub" style="margin-bottom:10px">Each posting requirement was logged with its evidence and status (satisfied, partial or gap) and counted with SQL.</p>
+  <div class="counts"><span><strong>13</strong> satisfied</span><span><strong>2</strong> partial</span><span><strong>3</strong> gaps</span></div>
+  <div class="tablewrap">
+  <table id="reqmap">
+    <thead><tr><th>#</th><th>Requirement from the posting</th><th>Evidence from the record</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+
+  <footer>Demo store data is sample data used to show the method, not customer data. Personal build by Frank J. Cona; not affiliated with or endorsed by Appify Systems.</footer>
+</main>
+
+<script>
+const QA = [
+  {
+    id: "why",
+    q: "Why Frank for this role? Show the evidence.",
+    src: "Compiled from Frank's resume record and the requirements map in the role agent.",
+    tags: ["why frank", "evidence", "resume", "experience", "ryder", "talktotv", "b2b"],
+    body: [
+      {p: "Four things from the record, and the gaps named up front."},
+      {ul: [
+        "<strong>Integration and webhook work.</strong> TalkToTV.app, Founder and Developer, 2025 to Present: built a full-stack SaaS platform (React front end, Express API, PostgreSQL data layer, Stripe subscription billing, deployed on Railway). Wrote the API integrations and payment webhooks, then debugged them against live behavior: failed callbacks, duplicate events, expired tokens, and data that did not land where the mapping said it should.",
+        "<strong>The verify-before-sharing habit.</strong> On autonomous AI agent systems (AI Systems and Workflow Automation Engineer, 2025 to Present), AI tools are used daily to read logs, draft queries and propose fixes, and every result is verified against the live system before acting on it or sharing it with a customer.",
+        "<strong>Root-cause reports for a Fortune 500 account.</strong> Ryder Integrated Logistics, Customer Logistics Manager (Xerox account), 2016 to 2020: primary point of contact for one Fortune 500 client account. Investigated service failures across client, carrier and Ryder operations; wrote root-cause reports giving the cause, the evidence and the recommended fix; drove escalations to closure.",
+        "<strong>25 years client-facing.</strong> Client-facing experience in transportation, logistics and facilities, including running an operation with a $1.5M annual operating budget and a team of 30+ as Director of Parking at the Rochester Riverside Convention Center (2004 to 2013)."
+      ]},
+      {p: "<strong>Gaps, named before an interviewer finds them:</strong> no Jira, Zendesk or Freshdesk; no QuickBooks, NetSuite, Sage, Salesforce, ADP or field service platforms; no change-order history. Partial: formal ticket ownership, and the \"3+ years\" in a formal support or implementation title. The facts are 25 years customer-facing, four years on a Fortune 500 account at Ryder, two years building and running software. That will not be stretched into a support-title claim."},
+      {p: "Requirements map from the posting: 13 satisfied, 2 partial, 3 gaps."}
+    ]
+  },
+  {
+    id: "gaps",
+    q: "What parts of this job would you be honest are a gap today?",
+    src: "Verified answer from the role agent's live Q&A transcript.",
+    tags: ["gaps", "honest", "quickbooks", "netsuite", "jira", "zendesk", "freshdesk", "change order", "3+ years", "partial"],
+    body: [
+      {p: "Three gaps, and two partials, straight from the requirements map."},
+      {p: "<strong>Gaps:</strong>"},
+      {ul: [
+        "Systems I have not used: QuickBooks, NetSuite, Sage, Salesforce, ADP, and dedicated field service platforms. My integration work is with REST APIs, JSON, webhooks, tokens and data mapping on my own stack, not on those specific products. I would ramp on the connector docs for whichever ones this account set uses.",
+        "Support ticketing tools: no Jira, Zendesk or Freshdesk in the record. I have never owned a queue in a formal ticketing system. I would learn the tool in week one and can search ticket history before tracing anything.",
+        "Scope and change-order process: no change-order history in the record. I have held scope with clients before, but not through a formal change-order process. I would flag out-of-scope requests early, write down what they need, and let the CS lead and the customer decide."
+      ]},
+      {p: "<strong>Partial:</strong> formal ticket ownership and the \"3+ years in a support or implementation title.\" The facts are 25 years customer-facing, four years on a Fortune 500 account at Ryder, two years building and running software. I will not stretch that into a support-title claim."}
+    ]
+  },
+  {
+    id: "trace",
+    q: "A customer's invoice sync failed twice in the last 24 hours. Walk me through how you would trace it.",
+    src: "Verified answer from the role agent's live Q&A transcript. The question wording now matches the sample data (Harbor Point HVAC: invoice.sync, 2 failures in the last 24 hours).",
+    tags: ["trace", "invoice", "sync", "webhook", "troubleshoot", "timeout", "token", "payload", "harbor point"],
+    body: [
+      {p: "Start with the record, not the live system: search the ticket history and the runbook folder for invoice.sync and the error codes that came with it (TOKEN_EXPIRED, MAP_FIELD_MISSING, TIMEOUT). If a known fix fits, I use it and say so. A repeat of a known failure is a different problem from a new one."},
+      {p: "If nothing fits, I trace it fresh. Query the failed webhook events for that account in the last 24 hours, grouped by event type and error code, with attempt counts. The same error code on each failure with attempts climbing says the retry will not fix the cause."},
+      {p: "Then I read one payload to see what the connector actually sent. Error code and payload together point at the cause: TOKEN_EXPIRED means the token store, not the payload. The same event_id arriving more than once means the receiver is not idempotent, a code fix, not a retry. A missing field like customer_id points at the mapping."},
+      {p: "I confirm with a second source, logs or payload, before changing anything. Then I write it up for engineering: cause, the query and the row that proves it, the payload, the suggested fix. And I add the runbook entry."}
+    ]
+  },
+  {
+    id: "sql",
+    q: "Show me the SQL you would run first to find accounts failing repeatedly, and what the output tells you.",
+    src: "Verified answer from the role agent's live Q&A transcript.",
+    tags: ["sql", "query", "database", "webhook_events", "harbor point", "summit solar", "sample data", "postgresql"],
+    body: [
+      {p: "Before running anything live, I check the ticket history and runbook folder for the same error code or event type. If a known fix is on file, I use it. Only then do I trace fresh."},
+      {p: "First query, demo store, not customer data:"},
+      {code: "SELECT a.name, e.event_type, e.error_code, COUNT(*) AS fails, MAX(e.attempts) AS max_attempts\nFROM webhook_events e JOIN accounts a ON a.id = e.account_id\nWHERE e.status = 'failed' AND e.received_at >= datetime('now','-24 hours')\nGROUP BY a.name, e.event_type, e.error_code\nORDER BY fails DESC;"},
+      {sample: "Sample data: demo store result, not customer data"},
+      {code: "Harbor Point HVAC, invoice.sync, TIMEOUT, 2 fails, max_attempts 2\nSummit Solar, workorder.sync, MAP_FIELD_MISSING, 2 fails, max_attempts 2"},
+      {p: "What that tells me: group by error code first, because two accounts failing is not one problem. TIMEOUT with attempts matching fails points at the retry or the endpoint, not the payload. MAP_FIELD_MISSING points at the mapping: the connector is posting without a required field. Next I read one payload to confirm, and check whether attempts are climbing with the same code, which means a retry will not fix it."},
+      {p: "From the worked example, the Summit Solar payload shows:"},
+      {code: "{\"event_id\":\"evt_1852\",\"account\":\"Summit Solar\",\"workorder\":\"WO-4410\",\"missing\":\"customer_id\"}"},
+      {p: "That field name in the error and in the payload points at the mapping, not at the API: the connector is posting a work order without customer_id, so the insert fails on the mapping."}
+    ]
+  },
+  {
+    id: "familiar",
+    q: "A customer reports a sync error that looks familiar. What is your first move?",
+    src: "Verified answer from the role agent's live Q&A transcript.",
+    tags: ["familiar", "first move", "ticket history", "runbook", "known issue", "sync error"],
+    body: [
+      {p: "First move: look it up before I touch anything. \"Looks familiar\" is a lead, not a diagnosis."},
+      {ol: [
+        "Search the ticket history and runbook folder for the same error code or event type (for example TOKEN_EXPIRED or MAP_FIELD_MISSING) and read how it was fixed last time. If a known fix fits, I use it and tell the customer it is a known issue with a known fix.",
+        "If a match exists but does not quite fit, I check the live event before assuming it is the same thing. I pull the failed event and its payload, then run the grouped query for failing accounts in the last 24 hours to see whether this account is alone or part of a pattern.",
+        "I separate the cause from the symptom: TOKEN_EXPIRED points at the token store, a missing field in the payload points at the mapping, a climbing attempt count means retrying will not help.",
+        "I reply to the customer with what I found and what happens next, then update the runbook with anything new."
+      ]},
+      {p: "If nothing is on file, I say so and start fresh with the same steps."}
+    ]
+  },
+  {
+    id: "scope",
+    q: "A customer asks for reports outside the agreed scope. What do you do?",
+    src: "Verified answer from the role agent's live Q&A transcript.",
+    tags: ["scope", "change order", "reports", "statement of work", "cs lead", "out of scope"],
+    body: [
+      {p: "Look before answering: pull the account's statement of work or agreed scope from the file, then search ticket history and the knowledge base for earlier requests of the same report, in case the scope was already amended or a similar ask was already answered with a standard report. One of those three usually settles it without a conversation."},
+      {p: "I will say plainly: there is no change-order history in my record. I have not worked a formal scope-change process, so I will not claim it."},
+      {p: "<strong>How I would work it:</strong>"},
+      {ul: [
+        "Compare the request against the written scope, not against memory or what the customer remembers. If it is outside, say so early, not after doing the work.",
+        "Write down exactly what the report needs: fields, data sources, frequency, who reads it. That turns \"can you send me a report\" into something the CS lead and the customer can both price and decide.",
+        "Hand it to the CS lead with my write-up for the scope decision. I do not promise a delivery date before that.",
+        "If it is a one-off, offer to load the data I already have and flag the rest as out of scope.",
+        "If it becomes recurring, suggest it as a documented request, and add the answer to the runbook so the next person is not starting cold."
+      ]}
+    ]
+  },
+  {
+    id: "tools",
+    q: "Do you have hands-on experience with Jira, Zendesk, Salesforce, QuickBooks and NetSuite?",
+    src: "Verified answer from the role agent's live Q&A transcript.",
+    tags: ["jira", "zendesk", "freshdesk", "salesforce", "quickbooks", "netsuite", "sage", "adp", "erp", "crm", "b2b saas", "integrations", "ramp"],
+    body: [
+      {p: "No, and that is not something I will dress up. The record does not include Jira, Zendesk, Freshdesk, Salesforce, QuickBooks, NetSuite, Sage or ADP, so I cannot claim hands-on use of any of them. It is one of the gaps I name before an interviewer finds it: ticket tools and accounting or field service platforms are the two tools gaps in the requirements map."},
+      {p: "What the record does have is adjacent and real: CRM systems and Intercom, 25 years customer-facing work, four years as the primary contact on a Fortune 500 account at Ryder (2016 to 2020, calls, root-cause reports, escalations), and two years building and running software where I debugged APIs, webhooks, tokens and SQL myself."},
+      {p: "How I would ramp on them: in week one, read the tool's ticket or record structure, export the top 20 solved tickets and the runbook folder, and learn how search and filters work so I can check history before tracing anything. By week two or three I would take tickets under a reviewer and turn the three most common failure classes into saved queries and runbook entries. QuickBooks and NetSuite I would learn at the level the role needs: what syncs, what the mapping looks like, and how to read an error."}
+    ]
+  },
+  {
+    id: "ai",
+    q: "How do you use AI tools here without trusting the answer?",
+    src: "Compiled from Frank's resume record and the requirements map in the role agent.",
+    tags: ["ai", "chatgpt", "claude", "copilot", "verify", "logs", "judgment"],
+    body: [
+      {p: "The posting asks for AI tools used to investigate (logs, sync failures, API responses, SQL, root-cause summaries), with judgment to verify AI output against how the system actually works."},
+      {p: "What the record shows: ChatGPT, Claude and Copilot in daily use. On the autonomous AI agent systems work, AI tools are used daily to read logs, draft queries and propose fixes, and every result is verified against the live system before acting on it or sharing it with a customer."},
+      {p: "How that applies here: an AI-drafted query or root-cause summary is a lead, not a diagnosis. I confirm it against a second source, such as the failed event, the payload or the logs, before changing anything or telling a customer."}
+    ]
+  },
+  {
+    id: "days30",
+    q: "What would your first 30 days look like?",
+    src: "Verified answer from the role agent's live Q&A transcript.",
+    tags: ["30 days", "first 30", "ramp", "onboarding", "week 1", "plan", "runbook"],
+    body: [
+      {p: "A plan starts from what is already on file, not a blank page. Before writing anything I would search the ticket history, the runbook folder and the top solved tickets so I am not re-tracing a failure someone already closed."},
+      {p: "<strong>Week 1:</strong> read the product and the connector docs, shadow calls, learn the ticket tool and the deploy path. Goal for the week: I can search ticket history and runbooks before I ever trace anything by hand."},
+      {p: "<strong>Weeks 2 to 3:</strong> take tickets with a reviewer. Build a query sheet for the three most common failure classes (auth and token, mapping and field, timeout and retry) using the method from the worked example. Start runbook entries with the prompts that produced the queries."},
+      {p: "<strong>Week 4:</strong> own tickets end to end, run one customer walkthrough, and give the CS lead a one-page list of the failure patterns I have seen so far and the gaps in documentation."},
+      {p: "One honest gap: the record does not show Jira, Zendesk or Freshdesk, so I would learn the ticket tool on day one rather than claim it."}
+    ]
+  },
+  {
+    id: "resume",
+    q: "What is Frank's background? Show the resume record.",
+    src: "Verbatim from the resume record in the role agent.",
+    tags: ["resume", "background", "experience", "education", "ryder", "talktotv", "rochester", "remote"],
+    body: [
+      {p: "<strong>Summary:</strong> Customer success professional with 25 years of client-facing experience in transportation, logistics and facilities, plus two years building and operating full-stack SaaS and autonomous AI systems. Primary point of contact for a Fortune 500 account at Ryder, running client calls, writing root-cause reports and owning escalations to resolution. Practical with REST APIs, JSON, webhooks, token issues, data mapping, SQL and log analysis, and with using AI tools to investigate while checking their answers against the live system."},
+      {p: "<strong>Technicals:</strong> REST APIs, JSON, webhooks, API keys and token handling, data mapping, SQL and PostgreSQL, log analysis, error tracing, configuration troubleshooting. <strong>AI tools:</strong> ChatGPT, Claude, Copilot, autonomous agent systems, prompt design, workflow automation. <strong>Systems:</strong> React, Express, Stripe, Railway, GitHub, Linux and Windows, Intercom, CRM systems."},
+      {p: "<strong>TALKTOTV.APP, Remote, Founder and Developer, 2025 to Present</strong>"},
+      {ul: [
+        "Built a full-stack SaaS platform: React front end, Express API, PostgreSQL data layer, Stripe subscription billing, deployed on Railway.",
+        "Wrote the API integrations and payment webhooks, then debugged them against live behavior: failed callbacks, duplicate events, expired tokens, and data that did not land where the mapping said it should.",
+        "Worked hundreds of defects through log review, reproduction and root-cause analysis; wrote runbooks and escalation paths before public launch."
+      ]},
+      {p: "<strong>AUTONOMOUS AI AGENT SYSTEMS, Remote, AI Systems and Workflow Automation Engineer, 2025 to Present</strong>"},
+      {ul: [
+        "Design and operate autonomous AI agent infrastructure that runs 24/7: scheduling, workflow automation, real-time data handling, failure recovery and monitoring.",
+        "Trace failures across gateway, sub-agent and channel layers, separating real root causes from symptoms before changing anything.",
+        "Use AI tools daily to read logs, draft queries and propose fixes, and verify every result against the live system before acting on it or sharing it with a customer."
+      ]},
+      {p: "<strong>RYDER INTEGRATED LOGISTICS, Rochester NY, Customer Logistics Manager (Xerox account), 2016 to 2020</strong>"},
+      {ul: [
+        "Primary point of contact for one Fortune 500 client account and its end-customer portfolio across the US, inbound deliveries and outbound returns.",
+        "Ran daily and weekly client calls, answered inbound customer calls, supported a small customer service team.",
+        "Investigated service failures across client, carrier and Ryder operations; wrote root-cause reports giving the cause, the evidence and the recommended fix.",
+        "Reviewed service-level dashboards, tracked KPIs and customer satisfaction, drove escalations to closure, coordinated resolution of overages, shortages and damage."
+      ]},
+      {p: "<strong>Earlier roles:</strong> Your Pooch Spoiled, Webster NY, Proprietor, 2020 to Present. Patriot Construction, Rochester NY, Project Manager, 2015 to 2016. Rochester Riverside Convention Center, Rochester NY, Director of Parking, 2004 to 2013 (500,000 sq. ft. facility, $1.5M annual operating budget, team of 30+). M&amp;K Trucking, Binghamton NY, Regional Operations Manager, 1999 to 2003."},
+      {p: "<strong>Education:</strong> Finger Lakes Community College, A.A.S. Business Administration; SUNY Buffalo, 75 credit hours Business Administration."},
+      {p: "<strong>Location:</strong> Rochester, NY; TalkToTV.app and the agent systems have been remote roles since 2025."}
+    ]
+  }
+];
+
+const REQS = [
+  [1, "Own customer support tickets from intake to resolution", "25 years customer-facing; Ryder escalations driven to closure; TalkToTV defects through log review, reproduction and root-cause analysis", "partial"],
+  [2, "Use AI tools to investigate: logs, sync failures, API responses, SQL, root-cause summaries", "TalkToTV and autonomous agent systems; uses AI tools daily to read logs, draft queries and propose fixes", "satisfied"],
+  [3, "Verify AI output against how the system actually works", "Verifies every result against the live system before acting on it or sharing it with a customer", "satisfied"],
+  [4, "Troubleshoot integrations: failed syncs, data mismatches, API errors, auth/token, configuration gaps", "TalkToTV API integrations and payment webhooks: failed callbacks, duplicate events, expired tokens, records not landing where the mapping said", "satisfied"],
+  [5, "Reproduce and resolve issues or escalate with a clear write-up", "Ryder root-cause reports (cause, evidence, recommended fix); TalkToTV log review and reproduction", "satisfied"],
+  [6, "Run customer calls: walkthroughs, configuration changes, data mapping", "Ryder daily and weekly client calls; onboarding and configuration work across roles", "satisfied"],
+  [7, "Help customers stay within agreed scope; flag change orders", "No change-order history in the record", "gap"],
+  [8, "Turn solved issues into knowledge-base articles and runbooks, including AI prompts", "Wrote runbooks and escalation paths before public launch; wrote down what fixed each issue, prompts included", "satisfied"],
+  [9, "Track customer health and raise risks early", "Reviewed service-level dashboards, tracked KPIs and customer satisfaction at Ryder", "satisfied"],
+  [10, "3+ years in technical support, application support, customer success or implementation (ideally B2B SaaS)", "25 years customer-facing; four years managing a Fortune 500 account at Ryder (2016-2020); two years building and running SaaS and agent systems. Not a formal B2B SaaS support title.", "partial"],
+  [11, "REST APIs, JSON, webhooks, OAuth and tokens, data mapping, basic SQL", "TalkToTV: Express API, PostgreSQL, Stripe webhooks; SQL, JSON, token handling, data mapping in daily use", "satisfied"],
+  [12, "Hands-on AI tools (ChatGPT, Claude, Copilot) with judgment on when not to trust them", "ChatGPT, Claude, Copilot daily; verify against live systems before sharing", "satisfied"],
+  [13, "Business systems: QuickBooks, NetSuite, Sage, Salesforce, ADP, field service platforms", "No use of these systems in the verified record", "gap"],
+  [14, "Ticketing tools: Jira, Zendesk, Freshdesk", "No use of these tools in the verified record", "gap"],
+  [15, "Explain technical issues clearly to non-technical users", "25 years in customer-facing roles; client calls, root-cause reports, stakeholder relationships", "satisfied"],
+  [16, "Organized and accountable; follow through without being chased", "Owned escalations to closure; ran an operation with a $1.5M budget and a team of 30+", "satisfied"],
+  [17, "Interest in growing into a consulting role; scripting is a bonus", "Builds with JavaScript (Node/Express); wrote the integration and automation code", "satisfied"],
+  [18, "Location: Remote", "Rochester, NY; TalkToTV.app and the agent systems have been remote roles since 2025", "satisfied"]
+];
+
+(function () {
+  const qlist = document.getElementById("qlist");
+  const answer = document.getElementById("answer");
+  const search = document.getElementById("search");
+  const count = document.getElementById("count");
+  const chips = document.getElementById("chips");
+  let current = QA[0].id;
+
+  function plain(item) {
+    const parts = [item.q].concat(item.tags);
+    item.body.forEach(b => {
+      if (b.p) parts.push(b.p);
+      if (b.code) parts.push(b.code);
+      if (b.ul) parts.push(b.ul.join(" "));
+      if (b.ol) parts.push(b.ol.join(" "));
+    });
+    item.qtext = item.q.toLowerCase();
+    item.tagtext = item.tags.join(" ").toLowerCase();
+    return parts.join(" ").replace(/<[^>]+>/g, " ").toLowerCase();
+  }
+  QA.forEach(item => { item.text = plain(item); });
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function render(item) {
+    current = item.id;
+    const frag = document.createElement("div");
+    const h = document.createElement("h2"); h.textContent = item.q; frag.appendChild(h);
+    const s = document.createElement("p"); s.className = "src"; s.textContent = item.src; frag.appendChild(s);
+    item.body.forEach(b => {
+      if (b.p) { const p = document.createElement("p"); p.innerHTML = b.p; frag.appendChild(p); }
+      if (b.sample) { const d = document.createElement("div"); d.className = "sample"; d.textContent = b.sample; frag.appendChild(d); }
+      if (b.code) { const pre = document.createElement("pre"); pre.textContent = b.code; frag.appendChild(pre); }
+      if (b.ul || b.ol) {
+        const list = document.createElement(b.ul ? "ul" : "ol");
+        (b.ul || b.ol).forEach(t => { const li = document.createElement("li"); li.innerHTML = t; list.appendChild(li); });
+        frag.appendChild(list);
+      }
+    });
+    answer.replaceChildren(frag);
+    Array.from(qlist.querySelectorAll("button")).forEach(btn => btn.setAttribute("aria-current", btn.dataset.id === current ? "true" : "false"));
+  }
+
+  function show(id, scroll) {
+    const item = QA.find(x => x.id === id) || QA[0];
+    render(item);
+    if (scroll && window.innerWidth <= 820) answer.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function has(hay, t) {
+    if (t.length > 3) return hay.includes(t);
+    const re = new RegExp("(^|[^a-z0-9+])" + t.replace(/[+]/g, "\\+") + "([^a-z0-9+]|$)");
+    return re.test(hay);
+  }
+  function score(item, terms) {
+    let s = 0;
+    terms.forEach(t => { if (has(item.qtext, t)) s += 3; if (has(item.tagtext, t)) s += 2; });
+    return s;
+  }
+
+  function filter() {
+    const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let matches = QA.filter(item => terms.every(t => has(item.text, t)));
+    if (terms.length) matches = matches.slice().sort((a, b) => score(b, terms) - score(a, terms) || QA.indexOf(a) - QA.indexOf(b));
+    qlist.replaceChildren();
+    matches.forEach(item => {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.id = item.id;
+      b.textContent = item.q;
+      b.setAttribute("aria-current", item.id === current ? "true" : "false");
+      b.addEventListener("click", () => show(item.id, true));
+      qlist.appendChild(b);
+    });
+    if (!matches.length) {
+      const d = document.createElement("div"); d.className = "none";
+      d.textContent = "No pre-loaded answer matches that topic. This static page only shows the verified Q&A listed here.";
+      qlist.appendChild(d);
+    }
+    count.textContent = matches.length + " of " + QA.length + " questions";
+    if (terms.length && matches.length) render(matches[0]);
+  }
+
+  ["SQL", "gaps", "QuickBooks", "change order", "Zendesk", "resume", "AI", "30 days"].forEach(t => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+    b.addEventListener("click", () => { search.value = t; filter(); });
+    chips.appendChild(b);
+  });
+
+  search.addEventListener("input", filter);
+  search.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const first = qlist.querySelector("button");
+      if (first) show(first.dataset.id, true);
+    }
+  });
+
+  const tb = document.querySelector("#reqmap tbody");
+  REQS.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + r[0] + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td><span class=\"st " + r[3] + "\">" + r[3] + "</span></td>";
+    tb.appendChild(tr);
+  });
+
+  filter();
+  show("why", false);
+})();
+</script>
+</body>
+</html>
