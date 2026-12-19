@@ -14,7 +14,7 @@
          font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.55; }
   main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; }
   header h1 { font-size: 26px; margin: 0 0 4px; font-weight: 650; }
-  .sub { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
   .badge { display: inline-block; background: var(--accent-soft); color: #234a40; border: 1px solid #c6d9d1;
            border-radius: 6px; padding: 8px 12px; font-size: 13.5px; margin: 0 0 14px; }
   .welcome { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
@@ -26,14 +26,13 @@
   label.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
   .search { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid #c9c8c1; border-radius: 6px; }
   .hint { font-size: 12px; color: #77776f; margin: 6px 0 12px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
-  .chips button { font: inherit; font-size: 12.5px; background: #f1f1ec; border: 1px solid #dcdbd4; border-radius: 999px; padding: 3px 9px; cursor: pointer; }
-  .chips button:hover { background: #e6e6df; }
-  .qlist { display: flex; flex-direction: column; gap: 8px; }
-  .qlist button { font: inherit; font-size: 14px; background: #fff; border: 1px solid #c9c8c1;
-                  border-radius: 6px; padding: 8px 10px; cursor: pointer; text-align: left; }
-  .qlist button:hover { background: #efefe9; }
-  .qlist button[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .qlist { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  .qlist button { font: inherit; font-size: 14.5px; background: transparent; border: 1px solid transparent;
+                  border-radius: 6px; padding: 7px 10px; cursor: pointer; text-align: left; color: var(--ink); }
+  .qlist button:hover { background: #f1f1ec; }
+  .qlist button[aria-current="true"] { border-color: #c6d9d1; background: var(--accent-soft); font-weight: 600; }
+  .qlist .none { padding-left: 10px; }
+  .panel { padding: 12px; }
   .qlist .tag { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .none { font-size: 14px; color: var(--muted); padding: 6px 2px; }
   #answer { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; min-height: 220px; }
@@ -57,6 +56,14 @@
   .counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
   .counts span { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 14px; }
   .tablewrap { overflow-x: auto; }
+  details.reqmap { margin-top: 28px; }
+  details.reqmap summary { cursor: pointer; list-style: none; background: var(--card); border: 1px solid var(--line);
+                           border-radius: 8px; padding: 11px 14px; font-size: 15px; font-weight: 600; }
+  details.reqmap summary::-webkit-details-marker { display: none; }
+  details.reqmap summary::before { content: "\25B8"; display: inline-block; width: 18px; color: var(--muted); transition: transform .15s; }
+  details.reqmap[open] summary::before { transform: rotate(90deg); }
+  details.reqmap summary:hover { background: #f1f1ec; }
+  details.reqmap .tablewrap { margin-top: 4px; }
   footer { margin-top: 30px; font-size: 12.5px; color: #77776f; }
   mark { background: #fff1a8; padding: 0 1px; }
 </style>
@@ -65,35 +72,28 @@
 <main>
   <header>
     <h1>Customer Success Engineer - Role Agent</h1>
-    <p class="sub">Built by Frank J. Cona for the Appify Systems Customer Success Engineer position.</p>
-    <div class="badge">Static interactive walkthrough: pre-loaded verified Q&amp;A built from the Appify Systems CSE posting and Frank J. Cona's resume. Sample support/SQL data is clearly labeled.</div>
+    <p class="sub">Static interactive walkthrough by Frank J. Cona: pre-loaded verified Q&amp;A built from the Appify Systems CSE posting and his resume. Sample support/SQL data is clearly labeled.</p>
   </header>
-
-  <div class="welcome">
-    <p>I'm the Customer Success Engineer role agent Frank built for this position. This is a working role system: interview signal, pre-start ramp, and on-the-job support.</p>
-    <p>Click any question, or type a topic (for example <em>SQL</em>, <em>gaps</em>, <em>QuickBooks</em>, <em>change order</em> or <em>Zendesk</em>) to jump to the matching answer. Every answer comes from Frank's resume record and the job posting, and the agent names his gaps itself.</p>
-  </div>
 
   <div class="layout">
     <aside class="panel">
       <label class="lbl" for="search">Search the Q&amp;A</label>
       <input class="search" id="search" type="search" placeholder="Type a topic, e.g. SQL, gaps, resume" autocomplete="off">
-      <div class="hint" id="count"></div>
-      <div class="chips" id="chips"></div>
       <div class="qlist" id="qlist"></div>
     </aside>
     <section id="answer" aria-live="polite"></section>
   </div>
 
-  <h3 class="sec">Requirements map: 18 items from the Appify Systems posting</h3>
-  <p class="sub" style="margin-bottom:10px">Each posting requirement was logged with its evidence and status (satisfied, partial or gap) and counted with SQL.</p>
-  <div class="counts"><span><strong>13</strong> satisfied</span><span><strong>2</strong> partial</span><span><strong>3</strong> gaps</span></div>
-  <div class="tablewrap">
-  <table id="reqmap">
-    <thead><tr><th>#</th><th>Requirement from the posting</th><th>Evidence from the record</th><th>Status</th></tr></thead>
-    <tbody></tbody>
-  </table>
-  </div>
+  <details class="reqmap">
+    <summary>View 18-item requirements map (13 satisfied &middot; 2 partial &middot; 3 gaps)</summary>
+    <p class="sub" style="margin:10px 0">Each posting requirement was logged with its evidence and status (satisfied, partial or gap) and counted with SQL.</p>
+    <div class="tablewrap">
+    <table id="reqmap">
+      <thead><tr><th>#</th><th>Requirement from the posting</th><th>Evidence from the record</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </details>
 
   <footer>Demo store data is sample data used to show the method, not customer data. Personal build by Frank J. Cona; not affiliated with or endorsed by Appify Systems.</footer>
 </main>
@@ -102,6 +102,7 @@
 const QA = [
   {
     id: "why",
+    short: "Why Frank?",
     q: "Why Frank for this role? Show the evidence.",
     src: "Compiled from Frank's resume record and the requirements map in the role agent.",
     tags: ["why frank", "evidence", "resume", "experience", "ryder", "talktotv", "b2b"],
@@ -119,6 +120,7 @@ const QA = [
   },
   {
     id: "gaps",
+    short: "Honest gaps",
     q: "What parts of this job would you be honest are a gap today?",
     src: "Verified answer from the role agent's live Q&A transcript.",
     tags: ["gaps", "honest", "quickbooks", "netsuite", "jira", "zendesk", "freshdesk", "change order", "3+ years", "partial"],
@@ -135,6 +137,7 @@ const QA = [
   },
   {
     id: "trace",
+    short: "Invoice sync trace",
     q: "A customer's invoice sync failed twice in the last 24 hours. Walk me through how you would trace it.",
     src: "Verified answer from the role agent's live Q&A transcript. The question wording now matches the sample data (Harbor Point HVAC: invoice.sync, 2 failures in the last 24 hours).",
     tags: ["trace", "invoice", "sync", "webhook", "troubleshoot", "timeout", "token", "payload", "harbor point"],
@@ -147,6 +150,7 @@ const QA = [
   },
   {
     id: "sql",
+    short: "SQL query & output",
     q: "Show me the SQL you would run first to find accounts failing repeatedly, and what the output tells you.",
     src: "Verified answer from the role agent's live Q&A transcript.",
     tags: ["sql", "query", "database", "webhook_events", "harbor point", "summit solar", "sample data", "postgresql"],
@@ -164,6 +168,7 @@ const QA = [
   },
   {
     id: "familiar",
+    short: "Familiar sync error",
     q: "A customer reports a sync error that looks familiar. What is your first move?",
     src: "Verified answer from the role agent's live Q&A transcript.",
     tags: ["familiar", "first move", "ticket history", "runbook", "known issue", "sync error"],
@@ -180,6 +185,7 @@ const QA = [
   },
   {
     id: "scope",
+    short: "Out-of-scope / change orders",
     q: "A customer asks for reports outside the agreed scope. What do you do?",
     src: "Verified answer from the role agent's live Q&A transcript.",
     tags: ["scope", "change order", "reports", "statement of work", "cs lead", "out of scope"],
@@ -198,6 +204,7 @@ const QA = [
   },
   {
     id: "tools",
+    short: "Tools (Jira, Zendesk, ERPs)",
     q: "Do you have hands-on experience with Jira, Zendesk, Salesforce, QuickBooks and NetSuite?",
     src: "Verified answer from the role agent's live Q&A transcript.",
     tags: ["jira", "zendesk", "freshdesk", "salesforce", "quickbooks", "netsuite", "sage", "adp", "erp", "crm", "b2b saas", "integrations", "ramp"],
@@ -209,6 +216,7 @@ const QA = [
   },
   {
     id: "ai",
+    short: "Using AI safely",
     q: "How do you use AI tools here without trusting the answer?",
     src: "Compiled from Frank's resume record and the requirements map in the role agent.",
     tags: ["ai", "chatgpt", "claude", "copilot", "verify", "logs", "judgment"],
@@ -220,6 +228,7 @@ const QA = [
   },
   {
     id: "days30",
+    short: "First 30 days",
     q: "What would your first 30 days look like?",
     src: "Verified answer from the role agent's live Q&A transcript.",
     tags: ["30 days", "first 30", "ramp", "onboarding", "week 1", "plan", "runbook"],
@@ -233,6 +242,7 @@ const QA = [
   },
   {
     id: "resume",
+    short: "Full resume record",
     q: "What is Frank's background? Show the resume record.",
     src: "Verbatim from the resume record in the role agent.",
     tags: ["resume", "background", "experience", "education", "ryder", "talktotv", "rochester", "remote"],
@@ -290,12 +300,10 @@ const REQS = [
   const qlist = document.getElementById("qlist");
   const answer = document.getElementById("answer");
   const search = document.getElementById("search");
-  const count = document.getElementById("count");
-  const chips = document.getElementById("chips");
   let current = QA[0].id;
 
   function plain(item) {
-    const parts = [item.q].concat(item.tags);
+    const parts = [item.q, item.short || ""].concat(item.tags);
     item.body.forEach(b => {
       if (b.p) parts.push(b.p);
       if (b.code) parts.push(b.code);
@@ -354,7 +362,8 @@ const REQS = [
     matches.forEach(item => {
       const b = document.createElement("button");
       b.type = "button"; b.dataset.id = item.id;
-      b.textContent = item.q;
+      b.textContent = item.short || item.q;
+      b.title = item.q;
       b.setAttribute("aria-current", item.id === current ? "true" : "false");
       b.addEventListener("click", () => show(item.id, true));
       qlist.appendChild(b);
@@ -364,15 +373,8 @@ const REQS = [
       d.textContent = "No pre-loaded answer matches that topic. This static page only shows the verified Q&A listed here.";
       qlist.appendChild(d);
     }
-    count.textContent = matches.length + " of " + QA.length + " questions";
     if (terms.length && matches.length) render(matches[0]);
   }
-
-  ["SQL", "gaps", "QuickBooks", "change order", "Zendesk", "resume", "AI", "30 days"].forEach(t => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
-    b.addEventListener("click", () => { search.value = t; filter(); });
-    chips.appendChild(b);
-  });
 
   search.addEventListener("input", filter);
   search.addEventListener("keydown", e => {
